@@ -1,0 +1,23 @@
+{
+  "name": "namaste-reactjs",
+  "version": "1.0.0",
+  "description": "Namaste-reactjs tutorials",
+  "homepage": "https://github.com/vamshivade/namaste-reactjs#readme",
+  "bugs": {
+    "url": "https://github.com/vamshivade/namaste-reactjs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vamshivade/namaste-reactjs.git"
+  },
+  "license": "ISC",
+  "author": "vamshivade",
+  "type": "commonjs",
+  "main": "App.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  }
+}
