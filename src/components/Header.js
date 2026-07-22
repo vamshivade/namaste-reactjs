@@ -1,0 +1,42 @@
+import { useState } from "react";
+import { LOGO_IMG } from "../utils/constants";
+import { Link, NavLink } from "react-router-dom";
+
+const Header = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const handleMenuClick = () => {
+    setShowMenu(!showMenu);
+  };
+
+  return (
+    <div className="header-container">
+      <div className="logo-container">
+        <img className="logo" src={LOGO_IMG} alt="Logo" />
+      </div>
+      <div className="hamburger" onClick={handleMenuClick}>
+        ☰
+      </div>
+
+      <nav className={showMenu ? "nav-item active" : "nav-item"}>
+        <ul>
+          <li onClick={() => setShowMenu(false)}>
+            <NavLink to={"/"}>Home</NavLink>
+          </li>
+          <li onClick={() => setShowMenu(false)}>
+            <NavLink to={"/about"}>About</NavLink>
+          </li>
+          <li onClick={() => setShowMenu(false)}>
+            {" "}
+            <NavLink to={"/contact"}>Contact</NavLink>
+          </li>
+          <li onClick={() => setShowMenu(false)}>
+            <NavLink to={"/cart"}>Cart 🛒</NavLink>
+          </li>
+          <li onClick={() => setShowMenu(false)}>Login</li>
+        </ul>
+      </nav>
+    </div>
+  );
+};
+
+export default Header;
