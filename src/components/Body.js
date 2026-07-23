@@ -2,6 +2,7 @@ import { useState } from "react";
 import RestaurantCard from "./RestaurantCard";
 import ShimmerUI from "./ShimmerUI";
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 import useRestaurantList from "../utils/useResturantList";
 
@@ -12,6 +13,8 @@ const Body = () => {
     setFilteredRes,
     getRestaurantInfo,
   } = useRestaurantList();
+
+  const onlineStatus = useOnlineStatus();
 
   const [selectedRating, setSeletedRating] = useState("");
   const [searchFilter, setSearchFilter] = useState("");
@@ -31,11 +34,14 @@ const Body = () => {
   }
 
   const handleReset = () => {
-    setFilteredRes("");
     setSeletedRating("");
     setSearchFilter("");
     getRestaurantInfo();
   };
+
+  if (!onlineStatus) {
+    return <h1>Your Are in Offline, Please Make Your Internet Connection!!</h1>;
+  }
 
   return (
     <div className="body-container">
