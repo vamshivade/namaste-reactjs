@@ -84,6 +84,7 @@ img {
   height: 100%;
 
   object-fit: contain;
+  cursor: pointer;
 }
 
 /* =====================================================
@@ -187,6 +188,28 @@ img {
   color: #fff;
   font-size: 14px;
   font-weight: bold;
+}
+
+.not-found {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.not-found h2 {
+  color: #444;
+}
+
+.not-found p {
+  color: #777;
+}
+
+.restaurant-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.restaurant-link:visited {
+  color: inherit;
 }
 /* =====================================================
    RESTAURANT GRID

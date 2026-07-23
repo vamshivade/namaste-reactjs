@@ -11,7 +11,9 @@ const Header = () => {
   return (
     <div className="header-container">
       <div className="logo-container">
-        <img className="logo" src={LOGO_IMG} alt="Logo" />
+        <NavLink to={"/"}>
+          <img className="logo" src={LOGO_IMG} alt="Logo" />
+        </NavLink>
       </div>
       <div className="hamburger" onClick={handleMenuClick}>
         ☰

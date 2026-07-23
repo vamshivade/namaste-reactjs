@@ -1,53 +1,41 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import RestaurantCard from "./RestaurantCard";
 import ShimmerUI from "./ShimmerUI";
+import { Link } from "react-router-dom";
 
-import { RESTAURANT_LIST_API } from "../utils/constants";
+import useRestaurantList from "../utils/useResturantList";
 
 const Body = () => {
-  const [listRestaurants, setListRestaurants] = useState([]);
+  const {
+    listRestaurants,
+    filteredListRes,
+    setFilteredRes,
+    getRestaurantInfo,
+  } = useRestaurantList();
+
   const [selectedRating, setSeletedRating] = useState("");
   const [searchFilter, setSearchFilter] = useState("");
-
-  const [filteredListRes, setFilteredListRes] = useState([]);
-
-  const getResturantList = async () => {
-    const data = await fetch(RESTAURANT_LIST_API);
-    const jsonData = await data.json();
-    const restaurantData = jsonData?.data?.cards?.find(
-      (card) => card?.card?.card?.gridElements?.infoWithStyle?.restaurants,
-    );
-
-    // console.log(
-    //   jsonData?.data?.cards?.find(
-    //     (card) => card?.card?.card?.gridElements?.infoWithStyle?.restaurants,
-    //   ),
-    // );
-
-    const reqData =
-      restaurantData?.card?.card?.gridElements?.infoWithStyle?.restaurants;
-
-    setListRestaurants(reqData);
-    setFilteredListRes(reqData);
-  };
 
   const handleTopRated = () => {
     const filteredTopRated = listRestaurants.filter(
       (res) => res.info.avgRating > selectedRating,
     );
-    setFilteredListRes(filteredTopRated);
+    setFilteredRes(filteredTopRated);
   };
 
   function handleSearchFilter() {
     const filteredSearch = listRestaurants.filter((res) =>
       res.info.name.toLowerCase().includes(searchFilter.toLowerCase()),
     );
-    setFilteredListRes(filteredSearch);
+    setFilteredRes(filteredSearch);
   }
 
-  useEffect(() => {
-    getResturantList();
-  }, []);
+  const handleReset = () => {
+    setFilteredRes("");
+    setSeletedRating("");
+    setSearchFilter("");
+    getRestaurantInfo();
+  };
 
   return (
     <div className="body-container">
@@ -74,21 +62,27 @@ const Body = () => {
           <option value={4}>4+ Rating</option>
         </select>
         <button onClick={handleTopRated}>Top Rated</button>
-        <button
-          style={{ marginLeft: "6px" }}
-          onClick={() => {
-            getResturantList();
-          }}
-        >
+        <button style={{ marginLeft: "6px" }} onClick={handleReset}>
           Reset
         </button>
       </div>
       {listRestaurants?.length === 0 ? (
         <ShimmerUI />
+      ) : filteredListRes.length === 0 ? (
+        <div className="not-found">
+          <h2>No restaurants found 🍽️</h2>
+          <p>Try a different restaurant name.</p>
+        </div>
       ) : (
         <div className="res-container">
           {filteredListRes.map((item) => (
-            <RestaurantCard key={item.info.id} resData={item.info} />
+            <Link
+              to={`/restaurantCardList/${item.info.id}`}
+              key={item.info.id}
+              className="restaurant-link"
+            >
+              <RestaurantCard resData={item.info} />
+            </Link>
           ))}
         </div>
       )}
