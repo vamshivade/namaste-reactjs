@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { LOGO_IMG } from "../utils/constants";
 import { Link, NavLink } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Header = () => {
+  const onlineStatus = useOnlineStatus();
+
   const [showMenu, setShowMenu] = useState(false);
   const handleMenuClick = () => {
     setShowMenu(!showMenu);
@@ -21,6 +24,7 @@ const Header = () => {
 
       <nav className={showMenu ? "nav-item active" : "nav-item"}>
         <ul>
+          <li>Online Status: {onlineStatus ? "✅" : "🔴"}</li>
           <li onClick={() => setShowMenu(false)}>
             <NavLink to={"/"}>Home</NavLink>
           </li>
