@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 
 import Header from "./components/Header";
@@ -6,16 +6,25 @@ import Body from "./components/Body";
 
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 
-import About from "./components/About";
+// import About from "./components/About";
 import Contact from "./components/Contact";
 import { Error } from "./components/Error";
-import RestaurantCardList from "./components/RestaurantCardList";
+import ShimmerUI from "./components/ShimmerUI";
+// import RestaurantCardList from "./components/RestaurantCardList";
+
+const RestaurantCardList = lazy(
+  () => import("./components/RestaurantCardList"),
+);
+
+const About = lazy(() => import("./components/About"));
 
 function AppLayout() {
   return (
     <div className="page-container">
       <Header />
-      <Outlet />
+      <Suspense fallback={<ShimmerUI />}>
+        <Outlet />
+      </Suspense>
     </div>
   );
 }
@@ -28,7 +37,10 @@ const appRouter = createBrowserRouter([
       { path: "/", element: <Body /> },
       { path: "/about", element: <About /> },
       { path: "/contact", element: <Contact /> },
-      { path: "restaurantCardList/:id", element: <RestaurantCardList /> },
+      {
+        path: "restaurantCardList/:id",
+        element: <RestaurantCardList />,
+      },
     ],
     errorElement: <Error />,
   },
