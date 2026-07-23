@@ -46,6 +46,11 @@ const Body = () => {
             style={{ background: "transparent", color: "brown" }}
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleSearchFilter();
+              }
+            }}
           />
           <button style={{ marginLeft: "6px" }} onClick={handleSearchFilter}>
             Search
