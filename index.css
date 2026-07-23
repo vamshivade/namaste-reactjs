@@ -416,10 +416,6 @@ img {
     font-size: 17px;
   }
 
-  .body-container {
-    padding-top: 105px;
-  }
-
   .filter-container {
     top: 105px;
   }
@@ -450,10 +446,6 @@ img {
 
   .nav-item li {
     font-size: 16px;
-  }
-
-  .body-container {
-    padding-top: 100px;
   }
 
   .filter-container {
@@ -522,10 +514,6 @@ img {
 
   .hamburger {
     font-size: 28px;
-  }
-
-  .body-container {
-    padding-top: 80px;
   }
 
   .filter-container {
