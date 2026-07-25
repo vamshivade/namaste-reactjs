@@ -1,5 +1,5 @@
 import { useState } from "react";
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard, { withPromotedLabel } from "./RestaurantCard";
 import ShimmerUI from "./ShimmerUI";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
@@ -13,6 +13,8 @@ const Body = () => {
     setFilteredRes,
     getRestaurantInfo,
   } = useRestaurantList();
+
+  const RestaurantWithPromoted = withPromotedLabel(RestaurantCard);
 
   const onlineStatus = useOnlineStatus();
 
@@ -70,7 +72,7 @@ const Body = () => {
           <option value={1}>1+ Rating</option>
           <option value={2}>2+ Rating</option>
           <option value={3}>3+ Rating</option>
-          <option value={4}>4+ Rating</option>
+          <option value={4.1}>4+ Rating</option>
         </select>
         <button onClick={handleTopRated}>Top Rated</button>
         <button style={{ marginLeft: "6px" }} onClick={handleReset}>
@@ -92,7 +94,11 @@ const Body = () => {
               key={item.info.id}
               className="restaurant-link"
             >
-              <RestaurantCard resData={item.info} />
+              {item.info.avgRating > 4.3 ? (
+                <RestaurantWithPromoted resData={item.info} />
+              ) : (
+                <RestaurantCard resData={item.info} />
+              )}
             </Link>
           ))}
         </div>

@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* =====================================================
    GLOBAL
 ===================================================== */
@@ -391,6 +395,24 @@ img {
   to {
     background-position: -200% 0;
   }
+}
+
+.promoted-card {
+  position: relative;
+}
+
+.promoted-label {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  background: rgb(34, 255, 0);
+  color: #1b5e20;
+  padding: 4px 15px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  z-index: 10;
 }
 
 /* =====================================================
