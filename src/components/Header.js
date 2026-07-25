@@ -5,6 +5,7 @@ import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Header = () => {
   const onlineStatus = useOnlineStatus();
+  const [btnText, setBtnText] = useState("Login");
 
   const [showMenu, setShowMenu] = useState(false);
   const handleMenuClick = () => {
@@ -38,7 +39,14 @@ const Header = () => {
           <li onClick={() => setShowMenu(false)}>
             <NavLink to={"/cart"}>Cart 🛒</NavLink>
           </li>
-          <li onClick={() => setShowMenu(false)}>Login</li>
+          <li
+            onClick={() => {
+              console.log("Logout");
+              setBtnText((prev) => (prev === "Login" ? "Logout" : "Login"));
+            }}
+          >
+            {btnText}
+          </li>
         </ul>
       </nav>
     </div>

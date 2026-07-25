@@ -15,9 +15,10 @@ const useRestaurantListMenu = () => {
       .filter(
         (item) =>
           item["@type"] ===
-            "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory" ||
-          "type.googleapis.com/swiggy.presentation.food.v2.NestedItemCategory",
+          "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
       );
+
+    // console.log(itemCategory);
 
     setRestaurantCardInfo(data?.card?.card?.info);
     setRestaurantList(itemCategory);
