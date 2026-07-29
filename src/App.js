@@ -10,6 +10,7 @@ import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import Contact from "./components/Contact";
 import { Error } from "./components/Error";
 import ShimmerUI from "./components/ShimmerUI";
+
 // import RestaurantCardList from "./components/RestaurantCardList";
 
 const RestaurantCardList = lazy(
@@ -17,6 +18,10 @@ const RestaurantCardList = lazy(
 );
 
 const About = lazy(() => import("./components/About"));
+
+const Pagination = lazy(
+  () => import("./components/pagination/components/Pagination"),
+);
 
 function AppLayout() {
   return (
@@ -37,6 +42,7 @@ const appRouter = createBrowserRouter([
       { path: "/", element: <Body /> },
       { path: "/about", element: <About /> },
       { path: "/contact", element: <Contact /> },
+      { path: "/pagination", element: <Pagination /> },
       {
         path: "restaurantCardList/:id",
         element: <RestaurantCardList />,

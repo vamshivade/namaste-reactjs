@@ -25,6 +25,9 @@ const Header = () => {
 
       <nav className={showMenu ? "nav-item active" : "nav-item"}>
         <ul>
+          <li>
+            <NavLink to={"/pagination"}>Pagination</NavLink>
+          </li>
           <li>Online Status: {onlineStatus ? "✅" : "🔴"}</li>
           <li onClick={() => setShowMenu(false)}>
             <NavLink to={"/"}>Home</NavLink>
